@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>守護体診断｜まねき占い堂</title>
+<meta name="description" content="15の質問に答えると、あなたを守っている「守護体」がわかります。昔は神様だったのに、今は普通の仕事をしている8体の守護体から、あなたの一体を診断します。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="まねき占い堂">
+<meta property="og:title" content="守護体診断｜まねき占い堂">
+<meta property="og:description" content="あなたを守っているのは、どんな神様？ 15の質問でわかる、元・神様たちの守護体診断。">
+<meta property="og:url" content="https://maneki-uranai.netlify.app/shugotai/">
+<meta property="og:image" content="https://maneki-uranai.netlify.app/images/ogp_top.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/brand.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#F6F4FA; --surface:#FDFCFF; --ink:#221C3A; --muted:#6B6582; --line:#E2DDEE;
+  --gold:#9A6E1C; --gold-soft:#F3E8CF; --plum:#5E3A93; --plum-soft:#ECE4F7; --on-plum:#FFFFFF;
+  --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#14112A; --surface:#1E1A38; --ink:#EDE8F7; --muted:#A9A2C2; --line:#332D55;
+    --gold:#E2B659; --gold-soft:#3A3020; --plum:#B99AF0; --plum-soft:#2B2450; --on-plum:#14112A; color-scheme:dark;}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.85;letter-spacing:.02em;padding-inline:16px;padding-block:40px 56px}
+img{max-width:100%}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.4;letter-spacing:.04em;margin:0}
+p{margin:0}
+.brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.brand img{width:96px;height:96px;border-radius:50%}
+.brand h1{font-size:clamp(30px,8vw,42px)}
+.brand p{color:var(--plum);font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.btn{display:block;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:16px;font-family:var(--body);cursor:pointer;text-align:left}
+.btn:hover{border-color:var(--gold)}
+.go{align-self:center;background:var(--plum);color:var(--on-plum);font-weight:700;border:none;border-radius:8px;padding:14px 32px;font-size:16px;font-family:var(--body);cursor:pointer}
+.prog{height:8px;background:var(--plum-soft);border-radius:4px;overflow:hidden}
+.prog>div{height:100%;background:linear-gradient(90deg,var(--gold),var(--plum));transition:width .3s}
+.qnum{font-size:13px;letter-spacing:.18em;color:var(--gold);font-weight:700}
+.q{font-size:19px;font-weight:700;line-height:1.6}
+.chara{width:100%;height:auto;border-radius:12px}
+.rname{font-family:var(--display);font-size:clamp(26px,7vw,34px);font-weight:800;text-align:center}
+.rtitle{text-align:center;color:var(--gold);font-weight:700}
+.sec b{color:var(--plum)}
+.back{align-self:center;color:var(--plum);font-weight:700}
+.note{font-size:12px;color:var(--muted);line-height:1.7;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <img src="../images/brand.webp" alt="" width="512" height="512">
+    <h1>守護体診断</h1>
+    <p>あなたを守っているのは、どんな神様？</p>
+  </header>
+
+  <div class="card" id="start">
+    <p>昔は神様だったのに、今は普通の仕事をしている「守護体」たち。営業職、コールセンター、在宅勤務、夜勤のコンビニ店員……。15の質問に直感で答えると、あなたを守っている一体がわかります。</p>
+    <button class="go" id="startBtn" type="button">診断をはじめる</button>
+  </div>
+
+  <div class="card" id="quiz" hidden>
+    <div class="prog"><div id="bar" style="width:0%"></div></div>
+    <p class="qnum" id="qnum"></p>
+    <p class="q" id="qtext"></p>
+    <div id="choices" style="display:flex;flex-direction:column;gap:10px"></div>
+  </div>
+
+  <div class="card" id="result" hidden>
+    <img class="chara" id="rimg" alt="">
+    <p class="rname" id="rname"></p>
+    <p class="rtitle" id="rtitle"></p>
+    <p id="rlead"></p>
+    <p class="sec"><b>守り方のクセ</b><br><span id="rkuse"></span></p>
+    <p class="sec"><b>強み</b><br><span id="rstrong"></span></p>
+    <p class="sec"><b>弱点</b><br><span id="rweak"></span></p>
+    <p class="sec"><b>うまくやるコツ</b><br><span id="rkotsu"></span></p>
+    <p class="sec"><b>ラッキーアクション</b><br><span id="rlucky"></span></p>
+    <button class="go" id="againBtn" type="button">もう一度診断する</button>
+  </div>
+
+  <a class="back" href="../">← 診断一覧にもどる</a>
+  <p class="note">まねき占い堂の診断はエンターテインメントです。結果を保証するものではありません。<br>回答は画面の中で使うだけで、送信・保存はされません。</p>
+  <p class="note">© 2026 まねき占い堂</p>
+</div>
+<script>
+const Q = [["朝、家を出る前に一番気になるのは？", [["今日会う人との関係", [["watatsumi", 2], ["ebisu", 1]]], ["家の戸締まりと忘れ物", [["takemika", 2], ["kagutsuchi", 1]]], ["今日の天気と体調", [["oyama", 2], ["tsukuyomi", 1]]], ["お金と予定の段取り", [["ebisu", 2], ["tenjin", 1]]]]], ["友だちが職場の愚痴を言ってきたら？", [["まず全部聞いて、怒りを一緒に受け止める", [["raijin", 2], ["tsukuyomi", 1]]], ["解決策を調べて一緒に考える", [["tenjin", 2], ["watatsumi", 1]]], ["「ごはん食べに行こう」と誘う", [["kagutsuchi", 2], ["oyama", 1]]], ["相手の人にさりげなく話を通しておく", [["oyama", 2], ["watatsumi", 1]]]]], ["あなたの部屋に一番近いのは？", [["物は多いけど居心地がいい", [["kagutsuchi", 2], ["tsukuyomi", 1]]], ["本と資料が山積み", [["tenjin", 2], ["kagutsuchi", 1]]], ["観葉植物と育てているものがある", [["oyama", 2], ["kagutsuchi", 1]]], ["いつ人が来ても大丈夫なきれいさ", [["watatsumi", 2], ["takemika", 1]]]]], ["ピンチのとき、あなたはどう動く？", [["とにかく体が先に動く", [["takemika", 2], ["raijin", 1]]], ["一度落ち着いてから順番に片づける", [["tenjin", 2], ["oyama", 1]]], ["周りの人に声をかけて助け合う", [["watatsumi", 2], ["kagutsuchi", 1]]], ["夜に一人で考えて答えを出す", [["tsukuyomi", 2], ["tenjin", 1]]]]], ["休みの日の理想は？", [["家でゆっくり、好きなものを食べる", [["kagutsuchi", 2], ["tsukuyomi", 1]]], ["勉強や資格の準備を進める", [["tenjin", 2], ["oyama", 1]]], ["副業やお金になることを考える", [["ebisu", 2], ["raijin", 1]]], ["人と会って情報交換する", [["watatsumi", 2], ["ebisu", 1]]]]], ["お金について一番近い考えは？", [["使うべきときは気持ちよく使う", [["ebisu", 2], ["raijin", 1]]], ["コツコツ貯めるのが安心", [["oyama", 2], ["kagutsuchi", 1]]], ["自己投資に使うのが一番の回収", [["tenjin", 2], ["ebisu", 1]]], ["人にごちそうすると運が回る", [["watatsumi", 2], ["ebisu", 1]]]]], ["苦手なのはどれ？", [["初対面の人との沈黙", [["tsukuyomi", 2], ["kagutsuchi", 1]]], ["急な予定変更", [["tenjin", 2], ["takemika", 1]]], ["人の怒っている顔", [["raijin", 2], ["watatsumi", 1]]], ["危なっかしい場所や乗り物", [["takemika", 2], ["oyama", 1]]]]], ["夜、眠れないときは？", [["コンビニまで散歩に行く", [["tsukuyomi", 2], ["kagutsuchi", 1]]], ["スマホで調べ物をしてしまう", [["tenjin", 2], ["tsukuyomi", 1]]], ["明日の段取りを頭で組み立てる", [["oyama", 2], ["takemika", 1]]], ["誰かにLINEしたくなる", [["watatsumi", 2], ["raijin", 1]]]]], ["チームで動くときのあなたの役回りは？", [["場の空気を和ませる調整役", [["watatsumi", 2], ["raijin", 1]]], ["危ないところを先に見つける役", [["takemika", 2], ["tenjin", 1]]], ["裏で準備と根回しをする役", [["oyama", 2], ["watatsumi", 1]]], ["みんなの生活面を気にかける役", [["kagutsuchi", 2], ["tsukuyomi", 1]]]]], ["買い物で一番ワクワクするのは？", [["お得情報とポイント還元", [["ebisu", 2], ["tenjin", 1]]], ["長く使えるいいもの", [["oyama", 2], ["takemika", 1]]], ["食材とキッチン用品", [["kagutsuchi", 2], ["oyama", 1]]], ["人へのプレゼント選び", [["watatsumi", 2], ["kagutsuchi", 1]]]]], ["怒りを感じたときは？", [["その場では出さず、後で一人で発散", [["tsukuyomi", 2], ["raijin", 1]]], ["言葉を選んでその場で伝える", [["raijin", 2], ["watatsumi", 1]]], ["まず食べるか寝てリセット", [["kagutsuchi", 2], ["oyama", 1]]], ["紙に書き出して整理する", [["tenjin", 2], ["tsukuyomi", 1]]]]], ["旅行の計画はどう立てる？", [["安全と保険と緊急連絡先まで確認", [["takemika", 2], ["tenjin", 1]]], ["グルメ中心に組み立てる", [["kagutsuchi", 2], ["ebisu", 1]]], ["夜景や夜の街を楽しめる行程", [["tsukuyomi", 2], ["watatsumi", 1]]], ["現地の人と話せる場所を入れる", [["watatsumi", 2], ["ebisu", 1]]]]], ["「守られてるな」と感じるのはどんなとき？", [["誰かが先に謝ってくれていたとき", [["watatsumi", 2], ["oyama", 1]]], ["文句を言わず聞いてくれる人がいるとき", [["raijin", 2], ["tsukuyomi", 1]]], ["家に帰って温かいごはんがあるとき", [["kagutsuchi", 2], ["oyama", 1]]], ["ピンチで奇跡的に助かったとき", [["takemika", 2], ["ebisu", 1]]]]], ["あなたの長所に一番近いのは？", [["人の気持ちを読むのが早い", [["watatsumi", 2], ["tsukuyomi", 1]]], ["コツコツ続ける力", [["oyama", 2], ["tenjin", 1]]], ["お金の勘がいい", [["ebisu", 2], ["raijin", 1]]], ["いざという時の集中力", [["takemika", 2], ["raijin", 1]]]]], ["直感で選んでください。今のあなたに一番必要なのは？", [["波のない穏やかな毎日", [["watatsumi", 3]]], ["受け止めてくれる場所", [["raijin", 3]]], ["整った生活リズム", [["kagutsuchi", 3]]], ["絶対の安心感", [["takemika", 3]]], ["夜の味方", [["tsukuyomi", 3]]], ["長い目で見る力", [["oyama", 3]]], ["お金の流れ", [["ebisu", 3]]], ["知識と準備", [["tenjin", 3]]]]]];
+const R = {"watatsumi": {"name": "ワタツミ型", "title": "元・海の神／いまは営業職", "lead": "あなたの守護体は、海の神ワタツミ。嵐を鎮めていた神が、今は営業職としてあなたの人間関係を守っています。", "kuse": "あなたが誰かとぶつかりそうになる前に、先に頭を下げて波風を消してくれるタイプ。気づいたら「なぜか話がまとまっていた」ことが多いはず。", "strong": "場の空気を読む力と、相手の怒りを大きくしない立ち回り。", "weak": "波風を消しすぎて、あなたの本音まで一緒に流してしまうことがあります。", "kotsu": "大事な交渉の前は「今日は流さず伝える」と心で決めておくこと。この守護体は、あなたが本気で向き合うと決めた相手には、最高の追い風を起こします。", "lucky": "名刺や連絡先を整理する／水色の小物を持つ"}, "raijin": {"name": "ライジン型", "title": "元・雷の神／いまはコールセンター勤務", "lead": "あなたの守護体は、雷の神ライジン。雷を落としていた神が、今はコールセンターでクレーム対応のプロとして働いています。", "kuse": "あなたに向けられる怒りや文句を、全部先に受け止めてくれるタイプ。理不尽な場面ほど、この守護体が前面に出ます。", "strong": "どんなに感情的な相手でも、話を最後まで聞ける忍耐力。", "weak": "受け止めすぎて、あなた自身のイライラが後から一気に来ることがあります。", "kotsu": "一人の時間に「今日の雷」を落とす場所（運動・カラオケ・紙に書く）を用意しておくこと。", "lucky": "温かい飲み物で一息つく／紫の小物を持つ"}, "kagutsuchi": {"name": "カグツチ型", "title": "元・かまどの神／いまは在宅勤務", "lead": "あなたの守護体は、かまどの神カグツチ。家々の台所を守っていた神が、今は在宅勤務であなたの生活を丸ごと見守っています。", "kuse": "家から一歩も出ず、あなたの生活リズムと冷蔵庫の中身まで把握して守るタイプ。体調を崩しそうになると、先に休ませようとします。", "strong": "毎日の小さな積み重ねで、運の土台を整える力。", "weak": "守る範囲が「家の中」に偏りがちで、新しい挑戦には慎重すぎる一面も。", "kotsu": "この守護体は「整った家」が力の源。部屋が整うと、あなたの判断力まで整ってきます。", "lucky": "温かい汁物を作る／キッチンを5分だけ片づける"}, "takemika": {"name": "タケミカ型", "title": "元・戦の神／いまは幼稚園バス運転手", "lead": "あなたの守護体は、戦の神タケミカヅチ。戦場で名を馳せた神が、今は幼稚園バスの運転手として「絶対に事故を起こさない」守り方をしています。", "kuse": "普段は丸くて優しいのに、あなたに危険が近づくと目つきが変わるタイプ。「あの時なぜか避けられた」という経験が多いはず。", "strong": "危険察知と、いざという時の瞬発力。", "weak": "本気を出す場面が限られる分、日常の細かいことは少し雑になりがち。", "kotsu": "大事な決断の前は、この守護体の「止まってね」の感覚（違和感）を信じること。違和感は最強の警告です。", "lucky": "深呼吸して周りを見渡す／赤い小物を持つ"}, "tsukuyomi": {"name": "ツクヨミ型", "title": "元・月の神／いまは夜勤専門コンビニ店員", "lead": "あなたの守護体は、月の神ツクヨミ。夜を司っていた神が、今は夜勤専門のコンビニ店員として、眠れない夜のあなたを見守っています。", "kuse": "昼間は目立たないけれど、夜中に起きているあなたを誰よりよく見ているタイプ。不安が大きくなる夜ほど、静かにそばにいます。", "strong": "一人の時間に答えを見つける力と、感情を静かに整える力。", "weak": "夜型が強すぎて、昼の勝負どころで力が出にくいことがあります。", "kotsu": "大事な用事は「夜に考えて、朝に決める」。この守護体は夜の判断を朝まで冷やしてくれます。", "lucky": "夜空を見上げる／温かい飲み物をゆっくり飲む"}, "oyama": {"name": "オオヤマ型", "title": "元・山の神／いまは定年退職・家庭菜園", "lead": "あなたの守護体は、山の神オオヤマツミ。山々を治めていた神が、今は定年退職して家庭菜園でのんびり暮らしています。", "kuse": "動くのは遅いけれど、根回しだけは完璧なタイプ。気づいたら周りが味方になっていて、物事が実る頃に収穫させてくれます。", "strong": "長期戦の強さと、人を育てて味方にする力。", "weak": "即効性はなし。急ぎの勝負では間に合わないことがあります。", "kotsu": "「今すぐ結果」を求める場面では他の力を使い、「育てれば実る」場面ではこの守護体に任せる使い分けが鍵です。", "lucky": "植物に水をやる／緑の多い場所を歩く"}, "ebisu": {"name": "エビス型", "title": "元・商いの神／いまは副業占い師", "lead": "あなたの守護体は、商いの神エビス。商売繁盛の神が、今は副業で占い師をしながら、あなたのお金の流れを見ています。", "kuse": "神様のくせに世渡りが上手く、あなたのお金の失敗を先に察知して、笑い話に変えてから守ってくれるタイプ。", "strong": "お金とチャンスの勘の良さ、人との縁をつなぐ力。", "weak": "面白そうな話に目がなく、あなたを新しい誘いに巻き込むことも。", "kotsu": "大きな買い物の前は一晩置くこと。この守護体は「縁のあるお金」と「流れるだけのお金」を見分けるのが得意です。", "lucky": "財布の中を整理する／人に小さな贈り物をする"}, "tenjin": {"name": "テンジン型", "title": "元・学問の神／いまは資格試験に落ち続けている", "lead": "あなたの守護体は、学問の神テンジン。知識の神でありながら、今は資格試験に落ち続けている、ちょっと残念な守護体です。", "kuse": "知識と準備であなたを守るタイプ。大事な場面の前に、必要な情報をなぜか集めてきてくれます。ただし本番に弱いのはあなたと一緒です。", "strong": "調べる力、学ぶ力、準備の丁寧さ。", "weak": "準備が完璧すぎて、本番直前に不安が最大化しがち。", "kotsu": "本番は「準備してきた自分」ではなく「落ち続けてきたこの守護体と一緒」と思うこと。緊張が笑いに変わると、実力が出ます。", "lucky": "参考書の大事なページに付箋を貼る／梅の香りのものを身につける"}};
+let cur = 0; const score = {};
+const $ = id => document.getElementById(id);
+function show(){
+  $('bar').style.width = (cur / Q.length * 100) + '%';
+  $('qnum').textContent = 'Q' + (cur + 1) + ' / ' + Q.length;
+  $('qtext').textContent = Q[cur][0];
+  const box = $('choices'); box.innerHTML = '';
+  Q[cur][1].forEach(function(c){
+    const b = document.createElement('button');
+    b.className = 'btn'; b.type = 'button'; b.textContent = c[0];
+    b.onclick = function(){
+      c[1].forEach(function(s){ score[s[0]] = (score[s[0]] || 0) + s[1]; });
+      cur++;
+      if (cur < Q.length) { show(); } else { result(); }
+    };
+    box.appendChild(b);
+  });
+}
+function result(){
+  $('quiz').hidden = true;
+  let best = null, bv = -1;
+  Object.keys(R).forEach(function(k){ const v = score[k] || 0; if (v > bv) { bv = v; best = k; } });
+  const r = R[best];
+  $('rimg').src = 'images/' + best + '.webp';
+  $('rimg').alt = r.name;
+  $('rname').textContent = r.name;
+  $('rtitle').textContent = r.title;
+  $('rlead').textContent = r.lead;
+  $('rkuse').textContent = r.kuse;
+  $('rstrong').textContent = r.strong;
+  $('rweak').textContent = r.weak;
+  $('rkotsu').textContent = r.kotsu;
+  $('rlucky').textContent = r.lucky;
+  $('result').hidden = false;
+  window.scrollTo(0, 0);
+}
+$('startBtn').onclick = function(){ $('start').hidden = true; $('quiz').hidden = false; show(); };
+$('againBtn').onclick = function(){ location.reload(); };
+</script>
+</body>
+</html>

@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="まねき占い堂">
 <meta property="og:title" content="まねき占い堂｜福を招く、無料の診断いろいろ">
-<meta property="og:description" content="いま公開中：仕事とお金の数秘診断／魂の色診断／福めくりタロット。">
+<meta property="og:description" content="いま公開中：仕事とお金の数秘診断／魂の色診断／福めくりタロット／守護体診断。">
 <meta property="og:url" content="https://maneki-uranai.netlify.app/">
 <meta property="og:image" content="https://maneki-uranai.netlify.app/images/ogp_top.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -62,6 +62,8 @@ p{margin:0}
 .item.washi .go{background:#B93A24;color:#fff}
 .fuda{display:flex;gap:8px}
 .fuda i{flex:1;max-width:44px;aspect-ratio:5/8;border-radius:6px;background:radial-gradient(circle at 50% 46%,var(--g),var(--c) 72%);box-shadow:0 2px 6px rgba(60,40,10,.25)}
+.strip.gods{grid-template-columns:repeat(8,1fr)}
+.strip.gods img{object-fit:cover;object-position:50% 12%}
 .soon{border:1px dashed var(--muted);border-radius:16px;padding:16px 24px;color:var(--muted);font-size:14px;text-align:center}
 .sns{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
 .sns a{color:var(--plum);font-weight:700}
@@ -109,7 +111,22 @@ p{margin:0}
       <p>招き猫がタロットを1枚めくる、1日1回の占い。今日のことば、やるといいこと、小さなラッキーアクションまで。引いた札は図鑑にたまります。</p>
       <span class="go">今日の一枚を引く</span>
     </a>
-    <p class="soon">新しい診断を準備中です。公開したらSNSでお知らせします。</p>
+    <a class="item" href="shugotai/">
+      <span class="tag">無料・1分</span>
+      <h2>守護体診断</h2>
+      <div class="strip gods" aria-hidden="true">
+        <img src="shugotai/images/watatsumi.webp" alt="" width="512" height="1024">
+        <img src="shugotai/images/raijin.webp" alt="" width="512" height="1024">
+        <img src="shugotai/images/kagutsuchi.webp" alt="" width="512" height="1024">
+        <img src="shugotai/images/takemika.webp" alt="" width="512" height="1024">
+        <img src="shugotai/images/tsukuyomi.webp" alt="" width="512" height="1024">
+        <img src="shugotai/images/oyama.webp" alt="" width="512" height="1024">
+        <img src="shugotai/images/ebisu.webp" alt="" width="512" height="768">
+        <img src="shugotai/images/tenjin.webp" alt="" width="512" height="1024">
+      </div>
+      <p>15の質問に答えると、あなたを守っている「守護体」がわかります。昔は神様だったのに、今は営業職、コールセンター、夜勤のコンビニ店員……。神様たちの「今の仕事」と守り方のクセをのぞいてみてください。</p>
+      <span class="go">診断する</span>
+    </a>
   </section>
 
   <p class="sec-title" style="text-align:center">フォローはこちら</p>
